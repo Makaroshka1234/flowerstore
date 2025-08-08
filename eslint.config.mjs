@@ -11,6 +11,16 @@ const compat = new FlatCompat({
 
 const eslintConfig = [
   ...compat.extends("next/core-web-vitals", "next/typescript"),
+  {
+    rules: {
+      // Приклад вимкнення певних правил
+      "no-console": "off",
+      "react/react-in-jsx-scope": "off",
+       "@typescript-eslint/no-explicit-any": "off", // для Next.js не потрібен import React
+      // Додай свої правила, які заважають:
+      // "some-rule": "warn" або "off"
+    },
+  },
 ];
 
 export default eslintConfig;
